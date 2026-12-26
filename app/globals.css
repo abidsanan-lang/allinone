@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-navy: #102c65;
+  --color-navy-deep: #0a1f4a;
+  --color-navy-tint: #eaeef7;
+  --color-green: #087d2e;
+  --color-green-deep: #066124;
+  --color-leaf: #b9e3b4;
+  --color-leaf-tint: #ebf6ea;
+  --color-ivory: #fafaf5;
+  --color-ink: #262b33;
+  --color-ink-soft: #565e6b;
+  --color-line: #dde2ea;
+  --color-notice: #fff6df;
+  --color-notice-line: #e4c26a;
+  --color-error: #b3261e;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
+  --font-serif: var(--font-destination), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  /* Keeps the page still behind a popup on phones. */
+  @media (max-width: 1023px) {
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1,
+  h2 {
+    @apply font-display font-normal text-navy text-balance;
+  }
+  h3 {
+    @apply font-semibold text-navy;
+  }
+  p {
+    @apply text-pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1300px] px-4 sm:px-6;
+  }
+  .section {
+    @apply py-11 sm:py-14;
+  }
+  .h2 {
+    @apply text-[1.75rem] leading-tight sm:text-[2.125rem];
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors;
+  }
+  .btn-navy {
+    @apply bg-navy text-white hover:bg-navy-deep;
+  }
+  /* Main button on photos and navy surfaces. */
+  .btn-white {
+    @apply bg-white text-navy hover:bg-navy-tint;
+  }
+  .btn-line {
+    @apply border border-navy/30 text-navy hover:border-navy hover:bg-navy-tint;
+  }
+  .btn-light {
+    @apply border border-white/60 text-white hover:bg-white hover:text-navy;
+  }
+  .link {
+    @apply font-semibold text-green underline decoration-green/30 underline-offset-4 hover:decoration-green;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-md border border-line bg-white px-3 py-2 text-base text-ink sm:text-[0.9375rem];
+  }
+  .field[aria-invalid="true"] {
+    @apply border-error;
+  }
+
+  /* One card style for destinations, packages, activities and articles. */
+  .card {
+    @apply flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-[border-color,box-shadow] duration-200 hover:border-navy/25 hover:shadow-[0_10px_28px_rgb(16_44_101/0.10)];
+  }
+  .card-photo {
+    @apply relative shrink-0 overflow-hidden bg-navy-tint;
+  }
+
+  /* Swipeable card row on phones; the grid classes beside it take over from 640px. */
+  .rail {
+    @apply max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:pb-2;
+  }
+  .rail > * {
+    @apply max-sm:h-auto max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start;
+  }
+
+  /* Pinjrakari: the interlocking lattice of Kashmiri windows. Used on navy surfaces only. */
+  .lattice {
+    background-color: var(--color-navy);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23b9e3b4' stroke-opacity='.13' stroke-width='1.3'%3E%3Cpath d='M42 0 54 12 72 12 72 30 84 42 72 54 72 72 54 72 42 84 30 72 12 72 12 54 0 42 12 30 12 12 30 12Z'/%3E%3Cpath d='M42 21 48 36 63 42 48 48 42 63 36 48 21 42 36 36Z'/%3E%3Cpath d='M12 12 0 0M72 12 84 0M72 72 84 84M12 72 0 84M42 21V0M63 42H84M42 63V84M21 42H0'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 84px 84px;
+  }
+
+  .accordion summary {
+    list-style: none;
+  }
+  .accordion summary::-webkit-details-marker {
+    display: none;
+  }
+  .accordion[open] .accordion-icon {
+    transform: rotate(45deg);
+  }
+}
