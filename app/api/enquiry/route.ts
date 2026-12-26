@@ -20,7 +20,7 @@ function allowed(ip: string) {
 
 const reply = (status: number, error?: string) => Response.json(error ? { ok: false, error } : { ok: true }, { status });
 
-const limits: Record<keyof Inquiry, number> = { name: 100, mobile: 30, email: 150, travelDate: 10, travellers: 3, destination: 100, package: 150, message: 1000 };
+const limits: Record<keyof Inquiry, number> = { name: 100, mobile: 30, email: 150, travellers: 3, destination: 100, package: 150, message: 1000 };
 
 function readInquiry(body: Record<string, unknown>): Inquiry {
   const out = { ...emptyInquiry };
@@ -50,9 +50,7 @@ export async function POST(request: Request) {
   if (body.company) return reply(200);
 
   const enquiry = readInquiry(body);
-  // One day of slack, because the visitor may be in another time zone.
-  const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
-  if (Object.keys(validateInquiry(enquiry, yesterday)).length) return reply(422, "Check the details");
+  if (Object.keys(validateInquiry(enquiry)).length) return reply(422, "Check the details");
 
   const user = process.env.GMAIL_USER?.trim() || siteConfig.email;
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");

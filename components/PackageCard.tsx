@@ -16,6 +16,7 @@ const icons: Record<PackageIcon, LucideIcon> = {
 /** Icons that still read clearly when filled in. */
 const solid: PackageIcon[] = ["star", "heart", "users", "tree"];
 
+/** A click anywhere opens the package page, except on the heart and the three buttons. */
 export function PackageCard({ pkg, first = false }: { pkg: TourPackage; first?: boolean }) {
   const img = images[pkg.image];
   const href = `/kashmir-packages/${pkg.slug}`;
@@ -45,7 +46,7 @@ export function PackageCard({ pkg, first = false }: { pkg: TourPackage; first?: 
           <p className="flex items-center gap-1.5 rounded-md bg-leaf-tint px-2 py-1 text-green"><CalendarDays className="size-4" aria-hidden="true" />{pkg.nights} Nights / {pkg.days} Days</p>
           <p className="flex items-center gap-1.5 text-navy"><Users className="size-4" aria-hidden="true" /><DotList items={pkg.suits} /></p>
         </div>
-        <h3 className="mt-2 text-lg leading-snug font-bold"><Link href={href} className="hover:text-green">{pkg.title}</Link></h3>
+        <h3 className="mt-2 text-lg leading-snug font-bold"><Link href={href} className="after:absolute after:inset-0 after:z-[1] hover:text-green">{pkg.title}</Link></h3>
         <p className="mt-1 mb-3 text-sm leading-snug text-ink-soft">{pkg.short}</p>
         <div className="relative mt-auto overflow-hidden rounded-lg bg-leaf-tint px-3 py-1.5">
           <svg viewBox="0 0 130 44" className="absolute right-0 bottom-0 h-[85%] text-green" aria-hidden="true">
@@ -57,7 +58,7 @@ export function PackageCard({ pkg, first = false }: { pkg: TourPackage; first?: 
             <span>per person{siteConfig.pricing.indicative && <span className="block text-xs text-ink-soft">indicative</span>}</span>
           </p>
         </div>
-        <div className="mt-3 @container">
+        <div className="relative z-[2] mt-3 @container">
           <div className="grid grid-cols-2 gap-2 *:!gap-1.5 *:!px-2 *:!text-sm @[21.5rem]:flex @[21.5rem]:*:flex-auto">
             <Link href={href} className="btn btn-line" aria-label={`View package: ${pkg.title}`}>View Package</Link>
             <a href={`tel:${siteConfig.phones[0].tel}`} className="btn btn-line" aria-label={`Call about ${pkg.title}`}><Phone className="size-4" aria-hidden="true" /> Call Now</a>

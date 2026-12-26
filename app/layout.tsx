@@ -7,7 +7,6 @@ import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { destinations } from "@/data/destinations";
-import { inquiryOptions } from "@/data/options";
 import { durationLabel, packages } from "@/data/packages";
 import { publicFile } from "@/lib/assets";
 import { destinationMessage, packageMessage, siteConfig, whatsappLink } from "@/lib/config";
@@ -43,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton links={pageMessages} fallback={whatsappLink()} />
-        <EnquiryDialog {...inquiryOptions} />
+        <EnquiryDialog />
         <JsonLd data={[agencySchema(publicFile(siteConfig.images.logo) !== null), websiteSchema()]} />
         {ga && (
           <>

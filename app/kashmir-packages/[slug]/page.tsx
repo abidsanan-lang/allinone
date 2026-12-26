@@ -15,7 +15,6 @@ import { PageHero } from "@/components/PageHero";
 import { RouteProfile } from "@/components/RouteProfile";
 import { getDestination } from "@/data/destinations";
 import { images } from "@/data/images";
-import { inquiryOptions } from "@/data/options";
 import { durationLabel, getPackage, packages } from "@/data/packages";
 import { formatPrice, packageMessage, siteConfig, whatsappLink } from "@/lib/config";
 import { tripSchema } from "@/lib/schema";
@@ -130,7 +129,7 @@ export default async function PackagePage({ params }: Props) {
               <a href={`tel:${siteConfig.phones[0].tel}`} className="btn btn-line !px-3">Call us</a>
             </div>
             <h2 className="mt-5 mb-3 border-t border-line pt-4 font-sans text-lg font-semibold">Request a quote</h2>
-            <InquiryForm {...inquiryOptions} defaultPackage={p.title} defaultDestination={mainPlace.name} />
+            <InquiryForm package={p.title} />
           </div>
         </aside>
       </div>

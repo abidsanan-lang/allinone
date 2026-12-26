@@ -2,7 +2,6 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PageHero } from "@/components/PageHero";
-import { inquiryOptions } from "@/data/options";
 import { siteConfig, whatsappLink } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 
@@ -44,8 +43,8 @@ export default function ContactPage() {
           </div>
           <div id="inquiry" className="self-start rounded-lg border border-line bg-ivory p-5 sm:p-7">
             <h2 className="h2">Send an enquiry</h2>
-            <p className="mt-1.5 mb-5 text-ink-soft">Approximate dates are fine. You can change anything later.</p>
-            <InquiryForm {...inquiryOptions} />
+            <p className="mt-1.5 mb-5 text-ink-soft">Leave your number and we will call you back to plan the trip.</p>
+            <InquiryForm />
           </div>
         </div>
       </section>

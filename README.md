@@ -45,7 +45,7 @@ This needs hosting that runs Node.js (`next start`), not plain PHP or static hos
 To use a PHP API or CRM instead, set `NEXT_PUBLIC_INQUIRY_ENDPOINT`. The form then sends this JSON `POST` there:
 
 ```json
-{ "name": "", "mobile": "", "email": "", "company": "", "travelDate": "2027-05-01", "travellers": 4, "destination": "", "package": "", "message": "", "page": "/contact-us", "submittedAt": "ISO date" }
+{ "name": "", "mobile": "", "email": "", "company": "", "travellers": "4", "destination": "", "package": "", "message": "", "page": "/contact-us", "submittedAt": "ISO date" }
 ```
 
 Return any 2xx status for success. Validate again on the server, limit repeat requests, and allow this site's origin (CORS) if the API is on another domain.

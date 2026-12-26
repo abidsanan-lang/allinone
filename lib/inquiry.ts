@@ -5,7 +5,6 @@ export type Inquiry = {
   mobile: string;
   /** Optional; used as the reply address. */
   email: string;
-  travelDate: string;
   travellers: string;
   destination: string;
   package: string;
@@ -13,19 +12,17 @@ export type Inquiry = {
 };
 export type InquiryErrors = Partial<Record<keyof Inquiry, string>>;
 
-export const emptyInquiry: Inquiry = { name: "", mobile: "", email: "", travelDate: "", travellers: "", destination: "", package: "", message: "" };
+export const emptyInquiry: Inquiry = { name: "", mobile: "", email: "", travellers: "", destination: "", package: "", message: "" };
 
-/** `today` is YYYY-MM-DD in the visitor's time zone. */
-export function validateInquiry(v: Inquiry, today: string): InquiryErrors {
+/** The forms ask for name, mobile and email; the other details are sent when the visitor gives them. */
+export function validateInquiry(v: Inquiry): InquiryErrors {
   const e: InquiryErrors = {};
   if (v.name.trim().length < 2) e.name = "Enter your full name.";
   const digits = v.mobile.replace(/\D/g, "");
   if (!/^\+?[\d\s()-]+$/.test(v.mobile.trim()) || digits.length < 10 || digits.length > 15) e.mobile = "Enter a mobile number with at least 10 digits.";
   if (v.email.trim() && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(v.email.trim())) e.email = "Enter a valid email address, or leave it empty.";
-  if (!v.travelDate) e.travelDate = "Choose your travel date.";
-  else if (!/^\d{4}-\d{2}-\d{2}$/.test(v.travelDate) || v.travelDate < today) e.travelDate = "Choose today or a later date.";
   const n = Number(v.travellers);
-  if (!Number.isInteger(n) || n < 1 || n > 100) e.travellers = "Enter a number from 1 to 100.";
+  if (v.travellers && (!Number.isInteger(n) || n < 1 || n > 100)) e.travellers = "Enter a number from 1 to 100.";
   return e;
 }
 
@@ -35,12 +32,11 @@ export function inquiryMessage(v: Inquiry) {
     "",
     `Name: ${v.name.trim()}`,
     `Mobile: ${v.mobile.trim()}`,
-    `Travel date: ${v.travelDate}`,
-    `Travellers: ${v.travellers}`,
-    `Destination: ${v.destination || "Not sure yet"}`,
-    `Package: ${v.package || "Custom trip"}`,
   ];
-  if (v.email.trim()) lines.splice(4, 0, `Email: ${v.email.trim()}`);
+  if (v.email.trim()) lines.push(`Email: ${v.email.trim()}`);
+  if (v.travellers) lines.push(`Travellers: ${v.travellers}`);
+  if (v.destination) lines.push(`Destination: ${v.destination}`);
+  if (v.package) lines.push(`Package: ${v.package}`);
   if (v.message.trim()) lines.push(`Message: ${v.message.trim()}`);
   return lines.join("\n");
 }
@@ -65,7 +61,7 @@ export async function sendInquiry(v: Inquiry, company: string): Promise<boolean>
     const res = await fetch(siteConfig.inquiryEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...v, company, travellers: Number(v.travellers), page: window.location.pathname, submittedAt: new Date().toISOString() }),
+      body: JSON.stringify({ ...v, company, page: window.location.pathname, submittedAt: new Date().toISOString() }),
       signal: AbortSignal.timeout(30000),
     });
     return res.ok;

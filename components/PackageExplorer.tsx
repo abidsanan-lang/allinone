@@ -18,7 +18,7 @@ const setSearch = (search: string) => {
   listeners.forEach((listener) => listener());
 };
 
-/** Filters live in the URL, so a filtered list can be shared and the hero search can link to one. */
+/** Filters live in the URL, so a filtered list can be shared. */
 export function PackageExplorer({ items, destinations, durations }: { items: ExplorerItem[]; destinations: Option[]; durations: Option[] }) {
   // Next.js applies URL changes with a delay, which drops letters while typing. So the filters are read straight
   // from the address bar, and useSearchParams only re-renders this list when a link changes the URL.

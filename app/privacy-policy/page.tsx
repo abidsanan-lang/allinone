@@ -19,7 +19,7 @@ export default function PrivacyPage() {
       updated="25 December 2026"
       intro={`This policy explains what ${name} does with the personal details you share with us.`}
       sections={[
-        { heading: "What we collect", body: <><p>When you send an enquiry we receive the details you enter: your name, mobile number, email address if you give one, travel date, number of travellers, destination, package and message.</p><p>If you book, we may also need ID details for hotels, checkpoints or permits. We ask for these separately and only when they are required.</p></> },
+        { heading: "What we collect", body: <><p>When you send an enquiry we receive the details you enter: your name, mobile number, email address if you give one, number of travellers, the package you asked about and your message.</p><p>If you book, we may also need ID details for hotels, checkpoints or permits. We ask for these separately and only when they are required.</p></> },
         { heading: "How the enquiry form works", body: <p>When you press send, this website emails your details to our Gmail inbox so that we can reply to you. The website itself does not keep a copy.</p> },
         { heading: "How we use your details", body: <p>We use them to answer your enquiry, prepare a quote, arrange your trip and contact you while you travel. We do not sell your personal details.</p> },
         { heading: "Who we share them with", body: <p>We share only what is needed with the hotels, houseboats, drivers and authorities involved in your booking. We may also share information when the law requires it.</p> },
