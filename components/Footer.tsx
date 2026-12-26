@@ -60,8 +60,9 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="wrap flex flex-col gap-1 py-2.5 pb-20 text-sm sm:flex-row sm:items-center sm:justify-between sm:pb-2.5 sm:pr-24">
+        <div className="wrap flex flex-col gap-x-6 gap-y-1 py-2.5 pb-20 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-2.5 sm:pr-24">
           <p>© {new Date().getFullYear()} {name}. <span className="max-sm:block">{registration.authority} registration {registration.number}</span></p>
+          <p>Created by <a href="https://deenxconsultancy.com/" target="_blank" rel="noopener" className="inline-block py-1 font-bold text-leaf underline-offset-4 hover:text-white hover:underline">Deenx Consultancy</a></p>
           <ul className="flex flex-wrap gap-x-5">
             <li><Link href="/privacy-policy" className="inline-block py-1 hover:text-white">Privacy Policy</Link></li>
             <li><Link href="/terms-and-conditions" className="inline-block py-1 hover:text-white">Terms &amp; Conditions</Link></li>
