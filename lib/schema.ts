@@ -26,6 +26,7 @@ export function agencySchema(hasLogo: boolean) {
       addressRegion: siteConfig.address.region,
       addressCountry: siteConfig.address.countryCode,
     },
+    areaServed: { "@type": "AdministrativeArea", name: "Jammu and Kashmir, India" },
     contactPoint: siteConfig.phones.map((p) => ({
       "@type": "ContactPoint",
       telephone: p.tel,
@@ -63,6 +64,14 @@ export const breadcrumbSchema = (crumbs: Crumb[]) => ({
     name: c.name,
     item: absoluteUrl(c.href),
   })),
+});
+
+/** The cards on a listing page, in order. */
+export const listSchema = (name: string, items: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name,
+  itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, url: absoluteUrl(x.path) })),
 });
 
 export const faqSchema = (faqs: Faq[]) => ({

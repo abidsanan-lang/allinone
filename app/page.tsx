@@ -18,6 +18,7 @@ export const metadata = pageMetadata({
   title: "Kashmir Tour Packages by a Local Agency | All In One Holidays",
   description: "Customized Kashmir tour packages from a J&K Tourism registered agency in Baramulla. Srinagar, Gulmarg, Pahalgam, Sonmarg, Gurez and more. Get a quote.",
   path: "/",
+  keywords: ["Kashmir tour packages", "Kashmir holiday packages", "Srinagar Gulmarg Pahalgam tour", "Kashmir family tour", "Kashmir honeymoon package", "Kashmir travel agency"],
 });
 
 const steps = [
@@ -48,7 +49,7 @@ export default function HomePage() {
 
       <PackageShowcase />
 
-      <section className="section border-t border-line" aria-labelledby="experiences">
+      <section className="later section border-t border-line" aria-labelledby="experiences">
         <div className="wrap">
           <SectionHead id="experiences" title="Kashmir experiences" text="Add any of these to your tour, or build your days around one." href="/activities" link="All activities" />
           <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
@@ -57,7 +58,7 @@ export default function HomePage() {
               return (
                 <li key={a.slug} className="card group relative">
                   <div className="card-photo aspect-[3/2]">
-                    <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 400px, 50vw" style={{ objectPosition: img.focus }} className="object-cover" />
+                    <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 400px, 34vw" style={{ objectPosition: img.focus }} className="object-cover" />
                   </div>
                   <div className="p-3.5 sm:p-4">
                     <h3 className="leading-snug sm:text-lg"><Link href={`/activities#${a.slug}`} className="after:absolute after:inset-0 group-hover:text-green">{a.name}</Link></h3>
@@ -70,10 +71,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section border-t border-line" aria-labelledby="about">
+      <section className="later section border-t border-line" aria-labelledby="about">
         <div className="wrap grid gap-7 lg:grid-cols-2 lg:gap-12">
           <div className="relative min-h-60 overflow-hidden rounded-lg bg-navy-tint">
-            <Image src={about.src} alt={about.alt} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
+            <Image src={about.src} alt={about.alt} fill sizes="(min-width: 1024px) 800px, 70vw" className="object-cover" />
           </div>
           <div>
             <h2 id="about" className="h2">About {siteConfig.name}</h2>
@@ -99,14 +100,14 @@ export default function HomePage() {
 
       {siteConfig.features.showSampleTestimonials && <Testimonials />}
 
-      <section className="section border-t border-line" aria-labelledby="blog">
+      <section className="later section border-t border-line" aria-labelledby="blog">
         <div className="wrap">
           <SectionHead id="blog" title="From the travel blog" text="Practical reading before you book." href="/blog" link="All articles" />
           <div className="rail sm:grid gap-6 sm:grid-cols-3">{posts.slice(0, 3).map((p) => <BlogCard key={p.slug} post={p} />)}</div>
         </div>
       </section>
 
-      <section className="section bg-ivory" aria-labelledby="faq">
+      <section className="later section bg-ivory" aria-labelledby="faq">
         <div className="wrap grid gap-6 lg:grid-cols-[20rem_1fr] lg:gap-12">
           <div>
             <h2 id="faq" className="h2">Questions about visiting Kashmir</h2>

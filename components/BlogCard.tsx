@@ -8,7 +8,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
   return (
     <article className="card group relative">
       <div className="card-photo aspect-[3/2]">
-        <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 400px, 90vw" className="object-cover" />
+        <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 400px, 62vw" className="object-cover" />
       </div>
       <div className="p-5">
         <p className="text-sm text-ink-soft"><time dateTime={post.published}>{formatDate(post.published)}</time>, {post.readMinutes} min read</p>

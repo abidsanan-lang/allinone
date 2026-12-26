@@ -16,7 +16,7 @@ Requires Node.js 20.9 or newer. Rebuild after any content or image change.
 
 1. **Logo**: in place at `public/images/logo.png`. To replace it, save the new PNG under a new name and update `images.logo` in `lib/config.ts`.
 2. **Homepage hero**: save your photo as `public/images/hero/kashmir-hero.jpg` (about 2400 x 1350). Until then a navy lattice pattern shows.
-3. **Domain**: set `NEXT_PUBLIC_SITE_URL` (see `.env.example`). **Until this is set, `robots.txt` blocks search engines.**
+3. **Domain**: `https://www.allinoneholidays.com` is the default in `lib/config.ts`. Set `NEXT_PUBLIC_SITE_URL` only if it changes.
 4. **Prices**: every price in `data/packages.ts` is a placeholder. Enter real ones, then set `pricing.indicative` to `false` in `lib/config.ts`.
 5. **WhatsApp**: check that the number in `lib/config.ts` (`whatsapp`) is registered on WhatsApp.
 6. **Reviews**: replace the samples in `data/testimonials.ts`, or set `showSampleTestimonials` to `false`.

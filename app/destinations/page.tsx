@@ -1,9 +1,11 @@
 import { CTA } from "@/components/CTA";
 import { DestinationCard } from "@/components/DestinationCard";
 import { WhatsAppIcon } from "@/components/Icons";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { destinations } from "@/data/destinations";
 import { whatsappLink } from "@/lib/config";
+import { listSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -15,6 +17,7 @@ export const metadata = pageMetadata({
 export default function DestinationsPage() {
   return (
     <>
+      <JsonLd data={listSchema("Kashmir destinations", destinations.map((d) => ({ name: d.name, path: `/destinations/${d.slug}` })))} />
       <PageHero title="Kashmir destinations" text="Compare the valley's best-loved places and its quiet corners, then open a guide for each." crumbs={[{ name: "Destinations", href: "/destinations" }]} />
       <section className="section" aria-label="All destinations">
         <h2 className="sr-only">Choose a destination</h2>

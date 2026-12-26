@@ -14,7 +14,7 @@ export function Hero() {
     <section className={`relative isolate overflow-hidden ${hasPhoto ? "bg-navy-deep" : "lattice"}`}>
       {hasPhoto && (
         <>
-          <Image src={hero} alt={heroAlt} fill preload sizes="(max-width: 639px) 400vw, 100vw" className="-z-20 object-cover max-sm:!h-[116%] object-[61%_50%] sm:object-[50%_70%]" />
+          <Image src={hero} alt={heroAlt} fill preload fetchPriority="high" quality={70} placeholder="blur" blurDataURL={siteConfig.images.heroBlur} sizes="(max-width: 639px) 120vw, 100vw" className="-z-20 object-cover max-sm:!h-[116%] object-[61%_50%] sm:object-[50%_70%]" />
           <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy-deep/85 via-navy-deep/45 via-45% to-transparent to-75% sm:bg-linear-to-r sm:via-50% sm:to-100%" />
         </>
       )}

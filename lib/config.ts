@@ -10,10 +10,8 @@ export const siteConfig = {
   statement: "Your Trusted Travel Partner in Kashmir & Beyond",
   owner: "Abid Ahmad Dar",
 
-  /** Placeholder until the domain is purchased. Set NEXT_PUBLIC_SITE_URL to replace it. */
-  url: configuredUrl || "https://allinoneholidays.example",
-  /** False while the placeholder is in use; robots.txt then blocks indexing. */
-  domainIsLive: Boolean(configuredUrl),
+  /** The live address, with www because the bare domain redirects there. NEXT_PUBLIC_SITE_URL overrides it. */
+  url: configuredUrl || "https://www.allinoneholidays.com",
 
   email: "sales.allinoneholidays@gmail.com",
   phones: [
@@ -55,6 +53,8 @@ export const siteConfig = {
     /** Homepage hero. Shown automatically once the file exists. Recommended 2400 px wide, under 600 KB. */
     hero: "/images/hero/kashmir-hero.jpg",
     heroAlt: "Shikara on Dal Lake with houseboats and snow-covered mountains",
+    /** Tiny preview shown while the hero loads. Remake it when the hero photo changes. */
+    heroBlur: "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoUAAkAPu1kqU2ppaQiMAgBMB2JbACdMoR3FyAANJSd3YZ525YgAP7WD8Y2xaRo2/2LdXhqyk8uMfoGkw6j9vCfHEYBodd4u4Y8dP1RhiSqKtShazNz9FtZQt9AJv1co9uNm2DOPLi+VOeLBzbVukZhukAAAA==",
     /** Used for link previews on pages without their own photo. */
     share: "/images/destinations/srinagar.jpg",
   },

@@ -29,7 +29,7 @@ export const generateStaticParams = () => packages.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPackage((await params).slug);
   if (!p) return {};
-  return pageMetadata({ title: p.seoTitle, description: p.seoDescription, path: `/kashmir-packages/${p.slug}`, image: images[p.image] });
+  return pageMetadata({ title: p.seoTitle, description: p.seoDescription, path: `/kashmir-packages/${p.slug}`, image: images[p.image], keywords: [p.title, `Kashmir ${p.days} days ${p.nights} nights package`] });
 }
 
 export default async function PackagePage({ params }: Props) {

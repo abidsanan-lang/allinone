@@ -42,7 +42,7 @@ export const generateStaticParams = () => destinations.map(({ slug }) => ({ slug
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = getDestination((await params).slug);
   if (!d) return {};
-  return pageMetadata({ title: d.seoTitle, description: d.seoDescription, path: `/destinations/${d.slug}`, image: images[d.image] });
+  return pageMetadata({ title: d.seoTitle, description: d.seoDescription, path: `/destinations/${d.slug}`, image: images[d.image], keywords: [`${d.name} tour package`, `${d.name} travel guide`, `best time to visit ${d.name}`, `places to visit in ${d.name}`] });
 }
 
 export default async function DestinationPage({ params }: Props) {
@@ -63,7 +63,7 @@ export default async function DestinationPage({ params }: Props) {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy-deep">
-        <Image src={image.src} alt={image.alt} fill preload sizes="100vw" quality={70} style={{ objectPosition: image.focus ?? "50% 30%" }} className="-z-20 object-cover" />
+        <Image src={image.src} alt={image.alt} fill preload fetchPriority="high" sizes="100vw" quality={70} style={{ objectPosition: image.focus ?? "50% 30%" }} className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy-deep/90 via-navy-deep/45 to-navy-deep/25 sm:bg-linear-to-r sm:from-navy-deep/90 sm:via-navy-deep/50 sm:via-45% sm:to-transparent sm:to-80%" />
         <div className="wrap pt-6 pb-20 sm:pt-8 sm:pb-24">
           <Breadcrumb items={[{ name: "Destinations", href: "/destinations" }, { name: d.name, href: `/destinations/${d.slug}` }]} light />

@@ -13,7 +13,7 @@ export function DestinationCard({ destination: d, eager = false }: { destination
   return (
     <article className="group relative flex h-full flex-col rounded-3xl bg-white shadow-[0_4px_16px_rgb(16_44_101/0.12)] transition-shadow duration-200 hover:shadow-[0_8px_22px_rgb(16_44_101/0.2)]">
       <div className="relative aspect-[5/3] shrink-0 overflow-hidden rounded-3xl bg-navy-tint">
-        <Image src={img.src} alt={img.alt} fill loading={eager ? "eager" : "lazy"} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 75vw" className="object-cover" />
+        <Image src={img.src} alt={img.alt} fill loading={eager ? "eager" : "lazy"} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 52vw" className="object-cover" />
         <div className="absolute inset-0 bg-linear-to-t from-[#04120a]/95 via-[#04120a]/45 via-28% to-transparent to-55%" />
         <span className="absolute top-3 left-4 grid size-9 place-items-center rounded-lg bg-white text-green shadow-sm">
           <Icon className="size-5" aria-hidden="true" />

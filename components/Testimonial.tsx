@@ -3,7 +3,7 @@ import { testimonials } from "@/data/testimonials";
 export function Testimonials() {
   const hasSamples = testimonials.some((t) => t.sample);
   return (
-    <section className="section" aria-labelledby="reviews">
+    <section className="later section" aria-labelledby="reviews">
       <div className="wrap">
         <h2 id="reviews" className="h2">What our guests say</h2>
         {hasSamples && <p className="mt-2 text-ink-soft">These are sample layouts. Real guest reviews will appear here once we have permission to publish them.</p>}

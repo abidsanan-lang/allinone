@@ -7,7 +7,7 @@ import { packages } from "@/data/packages";
 /** Homepage packages, under a pale snow range. */
 export function PackageShowcase() {
   return (
-    <section className="relative isolate overflow-hidden pt-7 pb-11 sm:pt-8 sm:pb-14" aria-labelledby="packages">
+    <section className="later relative isolate overflow-hidden pt-7 pb-11 sm:pt-8 sm:pb-14" aria-labelledby="packages">
       <Image src="/images/decor/snow-range-2.webp" alt="" width={824} height={165} sizes="47vw" className="absolute top-0 right-0 -z-10 hidden w-[46.5%] lg:block" />
       <div className="wrap">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 sm:mb-6">

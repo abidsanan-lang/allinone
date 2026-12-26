@@ -9,7 +9,7 @@ export function PageHero({ title, text, crumbs, image, children }: { title: stri
     <section className={`relative isolate overflow-hidden ${image ? "bg-navy-deep" : "lattice"}`}>
       {image && (
         <>
-          <Image src={image.src} alt={image.alt} fill preload sizes="100vw" quality={70} className="-z-20 object-cover" />
+          <Image src={image.src} alt={image.alt} fill preload fetchPriority="high" sizes="100vw" quality={70} className="-z-20 object-cover" />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy-deep/95 via-navy-deep/55 via-55% to-navy-deep/10" />
         </>
       )}

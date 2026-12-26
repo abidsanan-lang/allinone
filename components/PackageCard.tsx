@@ -16,7 +16,7 @@ const icons: Record<PackageIcon, LucideIcon> = {
 /** Icons that still read clearly when filled in. */
 const solid: PackageIcon[] = ["star", "heart", "users", "tree"];
 
-export function PackageCard({ pkg }: { pkg: TourPackage }) {
+export function PackageCard({ pkg, first = false }: { pkg: TourPackage; first?: boolean }) {
   const img = images[pkg.image];
   const href = `/kashmir-packages/${pkg.slug}`;
   const BadgeIcon = icons[pkg.badge.icon];
@@ -25,7 +25,7 @@ export function PackageCard({ pkg }: { pkg: TourPackage }) {
     <article className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_4px_16px_rgb(16_44_101/0.13)] transition-shadow duration-200 hover:shadow-[0_8px_24px_rgb(16_44_101/0.2)]">
       <div className="relative">
         <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-[15/8] overflow-hidden rounded-br-3xl bg-navy-tint">
-          <Image src={img.src} alt="" fill sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 90vw" className="object-cover" />
+          <Image src={img.src} alt="" fill loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 62vw" className="object-cover" />
           <svg viewBox="0 0 200 26" className="absolute -bottom-px left-0 w-[46%]">
             <path d="M0 11C45-3 95 3 200 26H0Z" fill="var(--color-green)" />
             <path d="M0 20C50 3 100 10 200 26H0Z" fill="#fff" />
